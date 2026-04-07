@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Lima Soares Advocacia | ZENITH Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --accent: #c9a84c;
+    --accent-dim: rgba(201,168,76,0.15);
+    --text: #e8e6e1;
+    --text-dim: #8a8790;
+    --white: #ffffff;
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── Noise Overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 8px 20px;
+    border-radius: 40px;
+    margin-bottom: 40px;
+    animation: fadeDown 1s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 80px);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 800px;
+    animation: fadeDown 1s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    margin-top: 24px;
+    max-width: 500px;
+    animation: fadeDown 1s 0.3s ease both;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-client {
+    margin-top: 48px;
+    padding: 16px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    animation: fadeDown 1s 0.45s ease both;
+  }
+
+  .hero-client .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-client span {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .hero-client strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── Sections ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+
+  .section-text {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+
+  .section-text strong { color: var(--text); }
+
+  .divider {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  /* ── Case ── */
+  .case-highlight {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .case-highlight .icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .case-highlight .number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .case-highlight .desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* ── Services Grid ── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .service-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  .service-card .icon-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── Deliverables ── */
+  .deliverables {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .deliverable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .deliverable-item .check {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .deliverable-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .deliverable-item p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* ── Pricing ── */
+  .pricing-box {
+    margin-top: 40px;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--surface2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-box::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  .pricing-phases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    text-align: left;
+  }
+
+  .phase {
+    padding: 28px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+  }
+
+  .phase-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .phase .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .phase .price-sub {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 6px;
+  }
+
+  .invest-note {
+    margin-top: 24px;
+    padding: 20px 28px;
+    background: var(--accent-dim);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .invest-note .icon-coin {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .invest-note p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .invest-note strong {
+    color: var(--accent);
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    text-align: center;
+    padding: 100px 24px;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.25);
+  }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 20px;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .services-grid, .pricing-phases { grid-template-columns: 1fr; }
+    .case-highlight { flex-direction: column; align-items: flex-start; }
+    .pricing-box { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="badge">Proposta Comercial · Abril 2026</div>
+  <h1>Gestão de<br>Tráfego <em>Pago.</em></h1>
+  <p class="hero-sub">Alta performance em <strong>Google Ads</strong> & <strong>Meta Ads</strong> para escritórios de advocacia previdenciária.</p>
+  <div class="hero-client">
+    <div class="dot"></div>
+    <span>Preparada para &nbsp;<strong>Lima Soares Advogados Associados</strong></span>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<!-- ═══ QUEM SOMOS ═══ -->
+<section class="reveal">
+  <div class="section-label">01 — Quem somos</div>
+  <h2 class="section-title">Comunicação que converte.</h2>
+  <p class="section-text">
+    A <strong>Zenith Company</strong> atua há <strong>4 anos</strong> criando soluções de marketing digital que integram vendas, criatividade e inovação. São <strong>+103 empresas atendidas</strong> em <strong>16 estados</strong>, com mais de <strong>R$ 37 milhões em faturamento gerado</strong> para nossos clientes.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CASE ADVOCACIA ═══ -->
+<section class="reveal">
+  <div class="section-label">02 — Case relevante</div>
+  <h2 class="section-title">Resultado real no nicho jurídico.</h2>
+  <p class="section-text">
+    Levamos um escritório de advocacia <strong>sem presença digital</strong> a fechar mais de <strong>40 novos clientes por mês</strong> utilizando exclusivamente Meta Ads. Estruturamos tudo do zero — funil, criativos e atendimento.
+  </p>
+  <div class="case-highlight">
+    <div class="icon">⚖️</div>
+    <div>
+      <div class="number">0 → 40 clientes/mês</div>
+      <div class="desc">Escritório estruturado do zero com investimento em Meta Ads · geração contínua de leads qualificados</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ O QUE VAMOS FAZER ═══ -->
+<section class="reveal">
+  <div class="section-label">03 — Escopo de trabalho</div>
+  <h2 class="section-title">Google Ads + Meta Ads<br>para o seu escritório.</h2>
+  <p class="section-text">
+    Estratégia completa de tráfego pago voltada para <strong>aposentadoria rural, pensão por morte e direito previdenciário</strong> — os pilares do Lima Soares Advocacia.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon-sm">🎯</div>
+      <h3>Google Ads</h3>
+      <p>Campanhas de busca para captar leads que já estão procurando por aposentadoria rural e INSS. Tráfego de alta intenção direto para o WhatsApp.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon-sm">📱</div>
+      <h3>Meta Ads</h3>
+      <p>Anúncios no Instagram e Facebook com criativos baseados no formato #DrJoãoResponde — autoridade + alcance para gerar leads qualificados.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon-sm">🎬</div>
+      <h3>Direção Criativa</h3>
+      <p>Roteiros, referências visuais e copy das legendas prontos para você gravar. Sem improvisar — a Zenith direciona o que funciona.</p>
+    </div>
+    <div class="service-card">
+      <div class="icon-sm">🔄</div>
+      <h3>Otimização Contínua</h3>
+      <p>Ajustes semanais em campanhas, públicos e criativos. Relatório semanal no WhatsApp + reunião mensal de estratégia.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ENTREGÁVEIS ═══ -->
+<section class="reveal">
+  <div class="section-label">04 — Entregáveis</div>
+  <h2 class="section-title">O que você recebe além dos anúncios.</h2>
+
+  <div class="deliverables">
+    <div class="deliverable-item">
+      <div class="check">✓</div>
+      <div>
+        <h4>Setup completo de campanhas</h4>
+        <p>Pixel, eventos de conversão, UTMs, nomenclatura profissional e estrutura de prospecção + remarketing desde o dia 1.</p>
+      </div>
+    </div>
+    <div class="deliverable-item">
+      <div class="check">✓</div>
+      <div>
+        <h4>Planilha de controle de leads</h4>
+        <p>Google Sheets compartilhado com status de cada lead (quente, morno, frio, fechado), canal de origem e próxima ação.</p>
+      </div>
+    </div>
+    <div class="deliverable-item">
+      <div class="check">✓</div>
+      <div>
+        <h4>Manual de atendimento personalizado</h4>
+        <p>Guia prático de abordagem: do primeiro contato ao fechamento. Scripts para WhatsApp, Direct e telefone + respostas para objeções comuns.</p>
+      </div>
+    </div>
+    <div class="deliverable-item">
+      <div class="check">✓</div>
+      <div>
+        <h4>Consultoria de vendas</h4>
+        <p>Diagnóstico do funil atual, alinhamento de expectativa sobre perfil do lead ideal e feedback contínuo para otimização.</p>
+      </div>
+    </div>
+    <div class="deliverable-item">
+      <div class="check">✓</div>
+      <div>
+        <h4>Relatórios + acompanhamento</h4>
+        <p>Relatório semanal (CTR, CPC, CPA, leads), reunião mensal de estratégia e canal direto no WhatsApp com o gestor da sua conta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ INVESTIMENTO ═══ -->
+<section class="reveal">
+  <div class="section-label">05 — Investimento</div>
+  <h2 class="section-title">Valor da parceria.</h2>
+
+  <div class="pricing-box">
+    <p style="font-size: 14px; color: var(--text-dim); max-width: 500px; margin: 0 auto;">
+      Condição especial para os <strong style="color:var(--white)">3 primeiros meses</strong> de parceria — valor promocional de implantação.
+    </p>
+
+    <div class="pricing-phases">
+      <div class="phase">
+        <div class="phase-label">Meses 1 a 3 · Implantação</div>
+        <div class="price">R$ 1.250<span style="font-size:20px;color:var(--text-dim)">/mês</span></div>
+        <div class="price-sub">Gestão Google Ads + Meta Ads</div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">A partir do mês 4</div>
+        <div class="price">A combinar</div>
+        <div class="price-sub">Reajuste conforme resultados e escala</div>
+      </div>
+    </div>
+
+    <div class="invest-note">
+      <span class="icon-coin">💰</span>
+      <p>
+        <strong>Investimento em mídia sugerido:</strong> R$ 1.500,00/mês — distribuído entre Google Ads e Meta Ads conforme performance. Valor pago diretamente às plataformas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section reveal">
+  <div class="section-label">Próximo passo</div>
+  <h2 class="section-title" style="margin-bottom:16px;">Vamos começar?</h2>
+  <p class="section-text" style="margin: 0 auto 40px;">
+    Fale diretamente com nossa equipe para alinhar os detalhes e iniciar a estruturação das campanhas.
+  </p>
+  <a class="cta-btn" href="https://wa.me/5562985502010" target="_blank">
+    Falar no WhatsApp →
+  </a>
+  <p class="footer-note">ZENITH Company · Proposta válida por 7 dias</p>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
